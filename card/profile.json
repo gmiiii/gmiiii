@@ -1,0 +1,26 @@
+{
+  "prompt": "gumi@gmiiii",
+  "blocks": [
+    [
+      ["OS", "Windows 11"],
+      ["Uptime", "{uptime}"],
+      ["Host", "Telkom University"],
+      ["Kernel", "Software Engineering student"],
+      ["IDE", "VS Code, JetBrains, Cursor, Android Studio"]
+    ],
+    [
+      ["Languages.Programming", "TypeScript, Java, Go, Rust"],
+      ["Libraries.Web", "React, GSAP"],
+      ["Languages.Real", "Indonesian, English, Japanese"]
+    ],
+    [
+      ["Hobbies.Gaming", "League of Legends"]
+    ]
+  ],
+  "contact": [
+    ["Portfolio", "gumi-v2.vercel.app"],
+    ["Email", "gumilarharisubagja28@gmail.com"],
+    ["LinkedIn", "gumilar-hari-subagja"],
+    ["Instagram", "gmiihs"]
+  ]
+}
