@@ -164,7 +164,6 @@ def build_lines(profile, stats, today):
     loc = [(n(stats["additions"] - stats["deletions"]), "v"), (" ( ", "t"),
            (n(stats["additions"]) + "++", "a"), (", ", "t"), (n(stats["deletions"]) + "--", "r"), (" )", "t")]
     lines.append([(". ", "d"), *pair("Lines of Code", loc, R_COLS - 2)])
-    lines.append([(profile["prompt"], "k"), (":", "t"), ("~", "v"), ("$ ", "t")])
     return lines
 
 
@@ -195,8 +194,6 @@ text{{white-space:pre}}
 @keyframes type{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
 .hl{{fill:{c['hl']};opacity:0;transition:opacity .25s}} .ln:hover .hl{{opacity:.12}}
 .ln:hover .k{{fill:{c['value']}}}
-.cursor{{fill:{c['text']};animation:blink 1.1s steps(1) infinite both;animation-delay:var(--d)}}
-@keyframes blink{{0%{{opacity:0}}50%{{opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}.scan,.glint{{display:none}}}}"""
 
 
@@ -235,12 +232,6 @@ def right_text(lines):
             f'width="{R_W + 12:.1f}" height="{R_LINE}" rx="3"/>'
             f'<text class="r16" x="{R_X:.1f}" y="{y + 15:.1f}" textLength="{chars * R_FONT * ADV:.1f}" '
             f'lengthAdjust="spacingAndGlyphs">{spans}</text></g>')
-    last = lines[-1]
-    end_x = R_X + sum(len(t) for t, _ in last) * R_FONT * ADV + 4
-    end_y = top + (len(lines) - 1) * R_LINE + 2
-    delay = 1.6 + len(lines) * 0.095 + 0.5
-    out.append(f'<rect class="cursor" style="--d:{delay:.2f}s" x="{end_x:.1f}" y="{end_y:.1f}" '
-               f'width="{R_FONT * ADV:.1f}" height="{R_LINE - 3}"/>')
     return "\n".join(out)
 
 
